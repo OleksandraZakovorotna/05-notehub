@@ -24,10 +24,10 @@ export default function App() {
     placeholderData: keepPreviousData,
   })
 
-const debouncedSearch = useDebouncedCallback((value: string) => {
-  setNote(value);
-  setCurrentPage(1);
-}, 300);
+  const debouncedSearch = useDebouncedCallback((value: string) => {
+    setNote(value);
+    setCurrentPage(1);
+  }, 300);
 
   const totalPages = data?.totalPages ?? 0;
 
