@@ -3,7 +3,7 @@ import css from "./NoteForm.module.css";
 import { Field, Form, Formik, type FormikHelpers, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createNote } from "../services/noteService";
+import { createNote } from "../../services/noteService";
  
 interface NoteFormValues {
     title: string,
@@ -26,6 +26,8 @@ const NoteFormSchema = Yup.object().shape({
 
 export default function NoteForm({ onClose }: { onClose: () => void }) { 
 
+    const queryClient = useQueryClient();
+
     const mutation = useMutation({
         mutationFn: createNote,
         onSuccess() {
@@ -34,7 +36,6 @@ export default function NoteForm({ onClose }: { onClose: () => void }) {
         }
     })
 
-    const queryClient = useQueryClient();
 
     const handleSubmit = (
         values: NoteFormValues,
