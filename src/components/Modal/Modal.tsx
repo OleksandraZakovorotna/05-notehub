@@ -1,13 +1,13 @@
-import NoteForm from "../NoteForm/NoteForm";
 import css from './Modal.module.css';
 import { createPortal } from "react-dom";
 import { useEffect } from "react";
 
 interface ModalProps { 
-    onClose: () => void
+    onClose: () => void;
+    children: React.ReactNode;
 }
 
-export default function Modal({ onClose }: ModalProps) { 
+export default function Modal({ onClose, children }: ModalProps) { 
 
     const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
         if (event.target === event.currentTarget) {
@@ -38,7 +38,7 @@ export default function Modal({ onClose }: ModalProps) {
             role="dialog"
             aria-modal="true">
             <div className={css.modal}>
-                <NoteForm onClose={onClose}/>
+              {children}
             </div>
         </div>,
         document.body

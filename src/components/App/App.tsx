@@ -4,9 +4,10 @@ import { fetchNotes } from '../../services/noteService'
 import NoteList from '../NoteList/NoteList'
 import Pagination from '../Pagination/Pagination'
 import { useState } from 'react'
-import SearchBox from '../SearchBox/SearcBox'
+import SearchBox from '../SearchBox/SearchBox'
 import Modal from '../Modal/Modal'
 import { useDebouncedCallback } from 'use-debounce'
+import NoteForm from '../NoteForm/NoteForm'
 
 
 export default function App() { 
@@ -38,7 +39,9 @@ export default function App() {
         <SearchBox onSearch={debouncedSearch} />
         { totalPages > 1 && <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} /> }
         <button onClick={openModal} className={css.button}>Create note +</button>
-        {isModalOpen && <Modal onClose={() => setIsModalOpen(false)} />}
+        {isModalOpen && <Modal onClose={() => setIsModalOpen(false)}>
+          <NoteForm onClose={() => setIsModalOpen(false)} />
+        </Modal>}
       </header>
       {data && !isLoading && <NoteList notes={data.notes}/>}
     </div>

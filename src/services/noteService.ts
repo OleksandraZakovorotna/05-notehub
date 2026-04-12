@@ -1,5 +1,6 @@
 import axios from "axios"
-import type { Note, NoteList } from "../types/note";
+import type { Note } from "../types/note";
+import type { NoteList } from "../types/noteList";
 
 const NOTEHUB_TOKEN = import.meta.env.VITE_NOTEHUB_TOKEN
 
