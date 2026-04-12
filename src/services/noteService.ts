@@ -33,21 +33,20 @@ interface NewNote {
     tag: string
 }
 
-export const createNote = async (newNote: NewNote) => {
+export const createNote = async (newNote: NewNote):Promise<NewNote> => {
     
     const response = await axios.post<Note>("/notes", newNote, {headers: {
             accept: 'application/json',
             Authorization: `Bearer ${NOTEHUB_TOKEN}`
     }
     });
-    console.log(response.data);
     
     return response.data;
 
 
 }
 
-export const deleteNote = async (noteId: string) => {
+export const deleteNote = async (noteId: string):Promise<Note> => {
 
         const response = await axios.delete<Note>(`/notes/${noteId}`, {headers: {
             accept: 'application/json',

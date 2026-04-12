@@ -1,6 +1,6 @@
 
 import css from "./NoteForm.module.css";
-import { Field, Form, Formik, type FormikHelpers, ErrorMessage } from 'formik';
+import { Field, Form, Formik, ErrorMessage } from 'formik';
 import * as Yup from 'yup';
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createNote } from "../../services/noteService";
@@ -37,22 +37,21 @@ export default function NoteForm({ onClose }: NoteFormProps) {
         onSuccess() {
             queryClient.invalidateQueries({ queryKey: ["notes"] });
             onClose();
+            mutation.reset();
         }
     })
 
 
     const handleSubmit = (
         values: NoteFormValues,
-        action: FormikHelpers<NoteFormValues>
     ) => {
         mutation.mutate(
             {
                 title: values.title,
                 content: values.content,
                 tag: values.tag
-        }
+            }
         )
-        action.resetForm();
     };
 
 
