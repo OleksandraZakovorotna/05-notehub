@@ -28,9 +28,9 @@ export const fetchNotes = async(note: string, page: number):Promise<NoteList> =>
 }
 
 
-export const createNote = async (newNote: NewNote):Promise<NewNote> => {
+export const createNote = async (newNote: NewNote):Promise<Note> => {
     
-    const response = await axios.post<NewNote>("/notes", newNote, {headers: {
+    const response = await axios.post<Note>("/notes", newNote, {headers: {
             accept: 'application/json',
             Authorization: `Bearer ${NOTEHUB_TOKEN}`
     }
