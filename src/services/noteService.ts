@@ -1,4 +1,5 @@
-import axios from "axios" 
+import axios from "axios"
+import type { NewNote, Note } from "../types/note";
 import type { NoteList } from "../types/noteList";
 
 const NOTEHUB_TOKEN = import.meta.env.VITE_NOTEHUB_TOKEN
@@ -26,16 +27,10 @@ export const fetchNotes = async(note: string, page: number):Promise<NoteList> =>
     
 }
 
-interface Note {
-    title: string,
-    content: string,
-    tag: string
-}
 
-
-export const createNote = async (newNote: Note):Promise<Note> => {
+export const createNote = async (newNote: NewNote):Promise<NewNote> => {
     
-    const response = await axios.post<Note>("/notes", newNote, {headers: {
+    const response = await axios.post<NewNote>("/notes", newNote, {headers: {
             accept: 'application/json',
             Authorization: `Bearer ${NOTEHUB_TOKEN}`
     }
