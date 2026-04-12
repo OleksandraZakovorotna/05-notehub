@@ -27,13 +27,8 @@ export const fetchNotes = async(note: string, page: number):Promise<NoteList> =>
     
 }
 
-interface NewNote {
-    title: string,
-    content: string,
-    tag: string
-}
 
-export const createNote = async (newNote: NewNote):Promise<NewNote> => {
+export const createNote = async (newNote: Note):Promise<Note> => {
     
     const response = await axios.post<Note>("/notes", newNote, {headers: {
             accept: 'application/json',
