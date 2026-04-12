@@ -1,5 +1,4 @@
-import axios from "axios"
-import type { Note } from "../types/note";
+import axios from "axios" 
 import type { NoteList } from "../types/noteList";
 
 const NOTEHUB_TOKEN = import.meta.env.VITE_NOTEHUB_TOKEN
@@ -25,6 +24,12 @@ export const fetchNotes = async(note: string, page: number):Promise<NoteList> =>
     
     return response.data;
     
+}
+
+interface Note {
+    title: string,
+    content: string,
+    tag: string
 }
 
 
